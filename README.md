@@ -10,6 +10,24 @@
 
 ---
 
+## The GLM doesn't participate in Gemma's neural computation — it sits alongside the model and modifies things at three points:
+
+
+Gemma input → [Gemma embedding layer] → [Gemma transformer layers] → [Gemma output logits]
+       ↑                                                                    ↓
+  GLM can't see this                                           GLM modifies these (LogitsProcessor)
+                                                                    ↑
+                                              GLM can prune this (KV cache pruner)
+The GLM currently hooks into:
+
+Output logits — GLMLogitsProcessorV2 biases/vetoes tokens after Gemma computes them
+KV cache — CRGKVPruner can drop KV entries based on CRG relevance (but this isn't wired into the actual model — it's a standalone module)
+
+Speculative drafting — GLMDrafter can propose tokens for Gemma to verify (but again, standalone)
+What's missing: the GLM has zero influence on what happens inside the transformer layers. It can't guide attention, modify embeddings, or shape the hidden states. Gemma does all the thinking; GLM just filters the output.
+
+---
+
 ## What's New in v2.1
 
 v2.1 refines v2.0 using **Lean4-verified theorems** from the Y-study. Every
