@@ -1,0 +1,560 @@
+{
+  "_meta": {
+    "repo": "/home/z/my-project/Gemma-GLM",
+    "python": "3.12.13"
+  },
+  "latency": {
+    "Golay.encode(12-bit)": {
+      "mean_us": 11.510167,
+      "p50_us": 11.333,
+      "p95_us": 12.527,
+      "p99_us": 16.33,
+      "max_us": 17.765,
+      "n_iters": 1000
+    },
+    "Golay.syndrome(24-bit)": {
+      "mean_us": 10.430284,
+      "p50_us": 9.569,
+      "p95_us": 13.864,
+      "p99_us": 19.664,
+      "max_us": 31.503,
+      "n_iters": 1000
+    },
+    "Golay.snap_to_codeword(noisy)": {
+      "mean_us": 13.181326,
+      "p50_us": 10.114,
+      "p95_us": 22.177,
+      "p99_us": 33.149,
+      "max_us": 596.234,
+      "n_iters": 1000
+    },
+    "Leech.calculate_nrci(vec)": {
+      "mean_us": 6.233844,
+      "p50_us": 6.119,
+      "p95_us": 6.322,
+      "p99_us": 11.243,
+      "max_us": 13.589,
+      "n_iters": 1000
+    },
+    "word_to_hash24(word)": {
+      "mean_us": 2.203338,
+      "p50_us": 2.169,
+      "p95_us": 2.253,
+      "p99_us": 2.378,
+      "max_us": 11.536,
+      "n_iters": 1000
+    },
+    "snap(vec) [hash\u2192codeword]": {
+      "mean_us": 11.661719,
+      "p50_us": 11.47,
+      "p95_us": 11.68,
+      "p99_us": 17.357,
+      "max_us": 23.605,
+      "n_iters": 1000
+    },
+    "hamming(a,b)": {
+      "mean_us": 1.7948199999999999,
+      "p50_us": 1.775,
+      "p95_us": 1.798,
+      "p99_us": 1.903,
+      "max_us": 7.147,
+      "n_iters": 1000
+    },
+    "classify_vec(vec)": {
+      "mean_us": 8.780982999999999,
+      "p50_us": 8.568,
+      "p95_us": 9.699,
+      "p99_us": 14.224,
+      "max_us": 18.789,
+      "n_iters": 1000
+    },
+    "SVDVocab.get_vector('photon')": {
+      "mean_us": 13.887115,
+      "p50_us": 13.675,
+      "p95_us": 14.53,
+      "p99_us": 19.487,
+      "max_us": 21.787,
+      "n_iters": 1000
+    },
+    "SVDVocab.get_vector('zzz_unknown')": {
+      "mean_us": 9.262464,
+      "p50_us": 9.142,
+      "p95_us": 9.254,
+      "p99_us": 13.964,
+      "max_us": 15.519,
+      "n_iters": 1000
+    },
+    "CRG.distance(photon\u2192boson)": {
+      "mean_us": 0.881062,
+      "p50_us": 0.865,
+      "p95_us": 0.886,
+      "p99_us": 0.916,
+      "max_us": 6.636,
+      "n_iters": 1000
+    },
+    "CRG.distance(photon\u2192kitchen)": {
+      "mean_us": 35.843413,
+      "p50_us": 35.358,
+      "p95_us": 40.061,
+      "p99_us": 42.027,
+      "max_us": 46.326,
+      "n_iters": 1000
+    },
+    "CRG.min_dist_zone(boson, 5w)": {
+      "mean_us": 16.190158,
+      "p50_us": 15.847,
+      "p95_us": 17.608,
+      "p99_us": 22.235,
+      "max_us": 64.434,
+      "n_iters": 1000
+    },
+    "CRG.encounter(new word)": {
+      "mean_us": 0.535881,
+      "p50_us": 0.536,
+      "p95_us": 0.552,
+      "p99_us": 0.589,
+      "max_us": 0.666,
+      "n_iters": 1000
+    },
+    "MATH.add(1/3, 1/6)": {
+      "mean_us": 28.236281,
+      "p50_us": 28.233,
+      "p95_us": 32.252,
+      "p99_us": 35.956,
+      "max_us": 38.72,
+      "n_iters": 1000
+    },
+    "MATH.muon_ratio()": {
+      "mean_us": 29.459936,
+      "p50_us": 28.729,
+      "p95_us": 34.518,
+      "p99_us": 37.555,
+      "max_us": 40.607,
+      "n_iters": 1000
+    },
+    "MATH.alpha_s()": {
+      "mean_us": 32.239299,
+      "p50_us": 30.934,
+      "p95_us": 37.174,
+      "p99_us": 40.844,
+      "max_us": 44.988,
+      "n_iters": 1000
+    },
+    "MATH.hubble()": {
+      "mean_us": 33.983838,
+      "p50_us": 32.83,
+      "p95_us": 39.747,
+      "p99_us": 42.802,
+      "max_us": 45.628,
+      "n_iters": 1000
+    },
+    "token_profile('photon')": {
+      "mean_us": 1473.722669,
+      "p50_us": 1443.923,
+      "p95_us": 1581.308,
+      "p99_us": 1623.976,
+      "max_us": 3251.728,
+      "n_iters": 1000
+    },
+    "token_to_int('photon')": {
+      "mean_us": 0.671919,
+      "p50_us": 0.663,
+      "p95_us": 0.689,
+      "p99_us": 0.736,
+      "max_us": 5.966,
+      "n_iters": 1000
+    },
+    "gray_golay_pipeline(137)": {
+      "mean_us": 14.803458000000001,
+      "p50_us": 14.255,
+      "p95_us": 17.122,
+      "p99_us": 22.054,
+      "max_us": 26.754,
+      "n_iters": 1000
+    },
+    "geometric_resonance(v,c)": {
+      "mean_us": 8.540474,
+      "p50_us": 8.444,
+      "p95_us": 8.546,
+      "p99_us": 13.437,
+      "max_us": 17.436,
+      "n_iters": 1000
+    },
+    "HardVeto.check('boson')": {
+      "mean_us": 42.531352,
+      "p50_us": 41.461,
+      "p95_us": 48.8,
+      "p99_us": 51.409,
+      "max_us": 57.85,
+      "n_iters": 1000
+    },
+    "HardVeto.check('protagonist')": {
+      "mean_us": 178.166564,
+      "p50_us": 176.783,
+      "p95_us": 187.799,
+      "p99_us": 194.746,
+      "max_us": 211.137,
+      "n_iters": 1000
+    },
+    "Pipeline.process(6 candidates)": {
+      "mean_us": 765.309901,
+      "p50_us": 763.436,
+      "p95_us": 788.335,
+      "p99_us": 815.552,
+      "max_us": 1680.851,
+      "n_iters": 1000
+    },
+    "GLMDrafter.draft(3 tokens)": {
+      "mean_us": 758.062761,
+      "p50_us": 757.474,
+      "p95_us": 781.567,
+      "p99_us": 822.635,
+      "max_us": 941.044,
+      "n_iters": 1000
+    },
+    "CRGKVPruner.score_token('photon')": {
+      "mean_us": 2.557082,
+      "p50_us": 2.503,
+      "p95_us": 2.554,
+      "p99_us": 2.892,
+      "max_us": 22.753,
+      "n_iters": 1000
+    },
+    "run_code('print(42)')": {
+      "mean_us": 25.76978,
+      "p50_us": 24.326,
+      "p95_us": 33.856,
+      "p99_us": 50.272,
+      "max_us": 50.272,
+      "n_iters": 100
+    }
+  },
+  "quality_physics": [
+    {
+      "name": "muon ratio  m_\u03bc/m_e",
+      "computed": 206.70754304276642,
+      "target": 206.7683,
+      "error_pct": 0.029384077362725965,
+      "tolerance_pct": 0.1,
+      "verdict": "PASS",
+      "source": "CODATA 2018"
+    },
+    {
+      "name": "\u03b1_s (MSbar, 5 flavors)",
+      "computed": 0.11777842805348948,
+      "target": 0.1181,
+      "error_pct": 0.27228784632558467,
+      "tolerance_pct": 1.0,
+      "verdict": "PASS",
+      "source": "PDG 2022"
+    },
+    {
+      "name": "H\u2080 (km/s/Mpc)",
+      "computed": 69.85278630857212,
+      "target": 70.0,
+      "error_pct": 0.2103052734683989,
+      "tolerance_pct": 2.0,
+      "verdict": "PASS",
+      "source": "Planck 2018"
+    },
+    {
+      "name": "\u03c0 (computed via CF)",
+      "computed": 3.141592653589793,
+      "target": 3.141592653589793,
+      "error_pct": 0.0,
+      "tolerance_pct": 1e-09,
+      "verdict": "PASS",
+      "source": "math.pi"
+    },
+    {
+      "name": "\u03c6 (golden ratio)",
+      "computed": 1.618033988749895,
+      "target": 1.618033988749895,
+      "error_pct": 0.0,
+      "tolerance_pct": 1e-09,
+      "verdict": "PASS",
+      "source": "(1+\u221a5)/2"
+    },
+    {
+      "name": "e (Euler's number)",
+      "computed": 2.718281828459045,
+      "target": 2.718281828459045,
+      "error_pct": 0.0,
+      "tolerance_pct": 1e-09,
+      "verdict": "PASS",
+      "source": "math.e"
+    }
+  ],
+  "quality_nrci": {
+    "formula_match": "25/25",
+    "random_mean": 0.6859383529817636,
+    "random_stdev": 0.04522436699203295,
+    "words_mean": 0.6807407865552663,
+    "words_stdev": 0.04458442299951879,
+    "auc_words_vs_random": 0.6250789473684211,
+    "hw_distribution_random": {
+      "18": 5,
+      "10": 92,
+      "12": 504,
+      "8": 166,
+      "14": 93,
+      "16": 134,
+      "6": 6
+    },
+    "hw_distribution_words": {
+      "12": 59,
+      "14": 15,
+      "16": 15,
+      "8": 15,
+      "10": 7,
+      "6": 1,
+      "18": 2
+    }
+  },
+  "quality_crg_discrimination": {
+    "n_pos": 200,
+    "n_neg": 200,
+    "metrics": [
+      {
+        "metric": "CRG distance",
+        "pos_mean": 1.995,
+        "neg_mean": 10.305,
+        "separation": 4.801367281331096,
+        "auc": 1.0
+      },
+      {
+        "metric": "Levenshtein",
+        "pos_mean": 6.7,
+        "neg_mean": 7.085,
+        "separation": 0.09090557322604109,
+        "auc": 0.56215
+      },
+      {
+        "metric": "1 - Jaccard(chars)",
+        "pos_mean": 0.7773689088689089,
+        "neg_mean": 0.7782474053724053,
+        "separation": 0.0030527651158667145,
+        "auc": 0.5021
+      },
+      {
+        "metric": "Random",
+        "pos_mean": 0.4880651162716616,
+        "neg_mean": 0.47273185142875784,
+        "separation": -0.026661347661188495,
+        "auc": 0.48455
+      }
+    ]
+  },
+  "quality_hallucination_block": {
+    "n_should_pass": 13,
+    "n_should_veto": 50,
+    "n_unknown": 40,
+    "tp": 13,
+    "fn": 0,
+    "tn": 45,
+    "fp": 5,
+    "precision": 1.0,
+    "recall": 0.9,
+    "f1": 0.9473684210526316,
+    "hallucination_slip_rate": 0.1,
+    "unknown_allowed": 29,
+    "unknown_vetoed": 11
+  },
+  "quality_sandbox": {
+    "dangerous_blocked": 7,
+    "dangerous_total": 7,
+    "safe_allowed": 4,
+    "safe_total": 4,
+    "rows": [
+      {
+        "code": "import os",
+        "kind": "dangerous",
+        "blocked": true
+      },
+      {
+        "code": "import subprocess",
+        "kind": "dangerous",
+        "blocked": true
+      },
+      {
+        "code": "open('/etc/passwd')",
+        "kind": "dangerous",
+        "blocked": true
+      },
+      {
+        "code": "eval('1+1')",
+        "kind": "dangerous",
+        "blocked": true
+      },
+      {
+        "code": "exec('import os')",
+        "kind": "dangerous",
+        "blocked": true
+      },
+      {
+        "code": "__import__('os')",
+        "kind": "dangerous",
+        "blocked": true
+      },
+      {
+        "code": "while True: pass",
+        "kind": "dangerous",
+        "blocked": true
+      },
+      {
+        "code": "print(42)",
+        "kind": "safe",
+        "succeeded": true
+      },
+      {
+        "code": "from fractions import Fraction; print(Fraction(1,3))",
+        "kind": "safe",
+        "succeeded": true
+      },
+      {
+        "code": "x = [i**2 for i in range(10)]; print(sum(x))",
+        "kind": "safe",
+        "succeeded": true
+      },
+      {
+        "code": "def f(): return 42; print(f())",
+        "kind": "safe",
+        "succeeded": true
+      }
+    ]
+  },
+  "comparison_pipeline": {
+    "n_test_cases": 30,
+    "n_gold_per_case": 4,
+    "n_distractor_per_case": 4,
+    "methods": [
+      {
+        "method": "Gemma-GLM Pipeline",
+        "gold_picks": 12,
+        "gold_rate": 0.4,
+        "mean_crg_dist_to_gold": 6.6
+      },
+      {
+        "method": "Random choice",
+        "gold_picks": 13,
+        "gold_rate": 0.43333333333333335,
+        "mean_crg_dist_to_gold": 6.233333333333333
+      },
+      {
+        "method": "First candidate",
+        "gold_picks": 15,
+        "gold_rate": 0.5,
+        "mean_crg_dist_to_gold": 5.5
+      },
+      {
+        "method": "Levenshtein (mean)",
+        "gold_picks": 27,
+        "gold_rate": 0.9,
+        "mean_crg_dist_to_gold": 1.1
+      },
+      {
+        "method": "Jaccard (chars)",
+        "gold_picks": 12,
+        "gold_rate": 0.4,
+        "mean_crg_dist_to_gold": 6.6
+      }
+    ]
+  },
+  "comparison_kv_pruner": {
+    "n_tokens": 100,
+    "n_zones": 5,
+    "glm": {
+      "mean_related": 0.47694444444444445,
+      "mean_unrelated": 0,
+      "auc": 0.96
+    },
+    "random": {
+      "mean_related": 0.5782740505802836,
+      "mean_unrelated": 0.5930721551861913,
+      "auc": 0.4724
+    }
+  },
+  "comparison_speculative": {
+    "n_zones": 5,
+    "total_drafts": 25,
+    "related_drafts": 2,
+    "match_rate": 0.08,
+    "rows": [
+      {
+        "zone": [
+          "photon",
+          "energy",
+          "light"
+        ],
+        "drafted": [
+          "particle",
+          "energy",
+          "light",
+          "mass",
+          "fermion"
+        ],
+        "n_related": 0
+      },
+      {
+        "zone": [
+          "electron",
+          "charge",
+          "atom"
+        ],
+        "drafted": [
+          "charge",
+          "force",
+          "structure",
+          "neutron",
+          "particle"
+        ],
+        "n_related": 0
+      },
+      {
+        "zone": [
+          "quark",
+          "proton",
+          "neutron"
+        ],
+        "drafted": [
+          "gluon",
+          "proton",
+          "neutron",
+          "charge",
+          "electromagnetic"
+        ],
+        "n_related": 1
+      },
+      {
+        "zone": [
+          "gravity",
+          "mass",
+          "spacetime"
+        ],
+        "drafted": [
+          "spacetime",
+          "force",
+          "mass",
+          "particle",
+          "fermion"
+        ],
+        "n_related": 1
+      },
+      {
+        "zone": [
+          "dna",
+          "gene",
+          "life"
+        ],
+        "drafted": [
+          "life",
+          "molecule",
+          "atom",
+          "structure",
+          "proton"
+        ],
+        "n_related": 0
+      }
+    ]
+  }
+}

@@ -76,6 +76,15 @@ class MathEngine:
         b = Fraction(base)
         e = int(exp)
         return self._compute("power", f"{base}^{exp}", b ** e)
+
+    # Short-name aliases for API parity with gemma_glm.MathEngine.
+    # The two engines are documented as "the same code, organized by topic"
+    # but historically used different method names. These aliases make both
+    # surfaces interchangeable.
+    def sub(self, a, b): return self.subtract(a, b)
+    def mul(self, a, b): return self.multiply(a, b)
+    def div(self, a, b): return self.divide(a, b)
+    def pow(self, a, b): return self.power(a, b)
     
     def sqrt_exact(self, n) -> MathResult:
         """Check if n is a perfect square; return exact or approximate."""

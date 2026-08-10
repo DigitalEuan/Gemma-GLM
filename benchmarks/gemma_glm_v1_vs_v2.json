@@ -1,0 +1,147 @@
+{
+  "_meta": {
+    "repo": "/home/z/my-project/Gemma-GLM"
+  },
+  "nrci_discrimination": [
+    {
+      "config": "v1: HW-only NRCI, SHA-256 vecs",
+      "unique_words": 7,
+      "auc": 0.4677763157894737
+    },
+    {
+      "config": "v2: 5-shell NRCI, Gray-code vecs",
+      "unique_words": 39,
+      "auc": 0.8367938596491228
+    },
+    {
+      "config": "v2.1: MOG-aware + B=8Q, Gray vecs",
+      "unique_words": 6,
+      "auc": 0.7886491228070175
+    }
+  ],
+  "pipeline_selection": {
+    "n_test_cases": 30,
+    "methods": [
+      {
+        "method": "v1 Pipeline (SHA-256 hash proximity)",
+        "gold_picks": 12,
+        "gold_rate": 0.4
+      },
+      {
+        "method": "v2 Pipeline (CRG distance)",
+        "gold_picks": 27,
+        "gold_rate": 0.9
+      },
+      {
+        "method": "Random choice",
+        "gold_picks": 15,
+        "gold_rate": 0.5
+      },
+      {
+        "method": "Levenshtein (mean)",
+        "gold_picks": 27,
+        "gold_rate": 0.9
+      }
+    ]
+  },
+  "hallucination_block": {
+    "n_unknown": 40,
+    "v1": {
+      "allowed": 29,
+      "blocked": 11,
+      "block_rate": 0.275
+    },
+    "v2.1": {
+      "tier_counts": {
+        "lawful_unknown": 29,
+        "unknown": 11
+      }
+    }
+  },
+  "latency": {
+    "v1: Pipeline.process(5 cands)": {
+      "mean_us": 609.697677,
+      "p50_us": 607.273,
+      "p95_us": 630.675,
+      "p99_us": 656.194
+    },
+    "v2: PipelineV2.process(5 cands)": {
+      "mean_us": 512.966376,
+      "p50_us": 508.633,
+      "p95_us": 536.89,
+      "p99_us": 561.933
+    },
+    "v1: word_to_hash24('photon')": {
+      "mean_us": 2.258736,
+      "p50_us": 2.185,
+      "p95_us": 2.301,
+      "p99_us": 3.02
+    },
+    "v2: encode_token('photon')": {
+      "mean_us": 9.297164,
+      "p50_us": 9.12,
+      "p95_us": 10.232,
+      "p99_us": 14.491
+    },
+    "v1: LEECH.calculate_nrci(vec)": {
+      "mean_us": 8.593857999999999,
+      "p50_us": 8.432,
+      "p95_us": 9.246,
+      "p99_us": 13.253
+    },
+    "v2: RefinedNRCI.compute(vec)": {
+      "mean_us": 24.483631,
+      "p50_us": 23.946,
+      "p95_us": 28.227,
+      "p99_us": 32.211
+    },
+    "v1: DynamicCRG.distance": {
+      "mean_us": 251.207815,
+      "p50_us": 250.89,
+      "p95_us": 257.877,
+      "p99_us": 268.335
+    },
+    "v2: ExpandedCRG.distance": {
+      "mean_us": 2582.730516,
+      "p50_us": 2461.708,
+      "p95_us": 2550.087,
+      "p99_us": 11840.48
+    }
+  },
+  "new_capabilities": {
+    "inference": [
+      {
+        "query": "Is a photon a boson?",
+        "type": "direct",
+        "elapsed_us": 39.365,
+        "answer": "Yes, photon is a boson."
+      },
+      {
+        "query": "Does an electron have charge?",
+        "type": "direct",
+        "elapsed_us": 9.432,
+        "answer": "Yes, electron co occurs charge."
+      },
+      {
+        "query": "Is gravity related to mass?",
+        "type": "direct",
+        "elapsed_us": 158.72,
+        "answer": "Yes, gravity co occurs mass."
+      },
+      {
+        "query": "What connects wave to particle?",
+        "type": "direct",
+        "elapsed_us": 153.444,
+        "answer": "Yes, wave is dual to particle."
+      }
+    ],
+    "tax_conservation_passes": true,
+    "simplicial_faces_count": 123
+  },
+  "crg_quality": {
+    "v1_nodes": 114,
+    "v2_nodes": 419,
+    "v2_edges": 1263,
+    "v2_labels": 14
+  }
+}
