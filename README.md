@@ -12,12 +12,14 @@
 
 ## The GLM doesn't participate in Gemma's neural computation — it sits alongside the model and modifies things at three points:
 
-
+```
 Gemma input → [Gemma embedding layer] → [Gemma transformer layers] → [Gemma output logits]
        ↑                                                                    ↓
   GLM can't see this                                           GLM modifies these (LogitsProcessor)
                                                                     ↑
                                               GLM can prune this (KV cache pruner)
+```
+
 The GLM currently hooks into:
 
 Output logits — GLMLogitsProcessorV2 biases/vetoes tokens after Gemma computes them
